@@ -1,659 +1,100 @@
 <!DOCTYPE html>
-<html class="scroll-smooth" lang="fr">
+<html lang="fr">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>RD Couverture - Couvreur à Saint-Lô | Toiture, Zinguerie, Démoussage, Façade</title>
-<meta name="description" content="RD Couverture, entreprise familiale à Saint-Lô depuis 25 ans : couverture, recherche de fuite, zinguerie, démoussage et hydrofuge, nettoyage de façade et peinture. Déplacement et devis gratuits."/>
-<link href="css/style.css" rel="stylesheet"/>
-<link href="images/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet"/>
-<script src="js/lucide.min.js"></script>
-<style>
-  .font-condensed { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
-  body { font-family: 'Inter', sans-serif; color: #334155; }
-
-  /* Avant / après */
-  .slider-container { position: relative; overflow: hidden; user-select: none; }
-  .slider-img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  .slider-overlay { position: absolute; top: 0; left: 0; bottom: 0; width: 50%; overflow: hidden; }
-  .slider-overlay > * { position: absolute; top: 0; left: 0; height: 100%; max-width: none; pointer-events: none; }
-  .slider-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; transform: translateX(-50%); pointer-events: none; }
-  .slider-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 9999px; background: #1E6FD6; border: 2px solid #fff; box-shadow: 0 4px 6px -1px rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; color: #fff; }
-  .ph { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: .5rem; text-align: center; font-size: .85rem; font-weight: 600; }
-  .ph-before { background: repeating-linear-gradient(135deg, #5B6470 0 14px, #535C67 14px 28px); color: #E2E8F0; }
-  .ph-after { background: repeating-linear-gradient(135deg, #3A4756 0 14px, #34404E 14px 28px); color: #fff; }
-
-  /* Fenêtre de devis */
-  .devis-opt { background: #fff; color: #151D4A; font-size: 1rem; padding: 1.15rem .5rem; transition: background-color .15s, color .15s; }
-  .devis-opt:hover { background: #E8F1FC; }
-  .devis-opt[aria-pressed="true"] { background: #1E6FD6; color: #fff; font-weight: 600; }
-  .devis-opt:focus-visible, .devis-btn:focus-visible { outline: 3px solid #1F2C7A; outline-offset: -3px; }
-  .devis-input { width: 100%; border: 0; background: #fff; padding: 1.05rem 1.1rem; font-size: 1rem; color: #151D4A; }
-  .devis-input::placeholder { color: #6B7280; }
-  .devis-input:focus { outline: none; box-shadow: inset 0 0 0 2px #1E6FD6; }
-  .devis-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #DC2626; background: #FEF2F2; }
-  #devis-modal.is-open { display: flex; }
-  #mobile-menu.is-open { display: block; }
-
-  /* Bandeau cookies */
-  .cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90; max-width: 560px; margin: 0 auto; background: #fff; color: #151D4A; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 16px 18px; font-size: .9rem; line-height: 1.45; }
-  .cookie-banner[hidden] { display: none; }
-  .cookie-actions { display: flex; gap: 10px; margin-top: 12px; }
-  .cookie-actions button { flex: 1; padding: 10px; font-weight: 600; border-radius: 4px; background: #1F2C7A; color: #fff; }
-  .cookie-actions button:hover { background: #151D4A; }
-  /* Note Google et avis */
-  .stars { color: #F5B301; letter-spacing: .08em; }
-  .rating-badge { display: inline-flex; align-items: center; gap: .6rem; background: #fff; border: 1px solid #E2E8F0; border-radius: 9999px; padding: .45rem 1rem; font-size: .9rem; color: #151D4A; box-shadow: 0 1px 2px rgba(0,0,0,.05); text-decoration: none; }
-  .rating-badge:hover { border-color: #1E6FD6; }
-  .review { background: #fff; border-radius: 8px; border-top: 4px solid #1E6FD6; padding: 1.5rem; margin: 0; display: flex; flex-direction: column; gap: .75rem; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
-  .review p { color: #334155; font-size: .95rem; line-height: 1.6; margin: 0; flex: 1; }
-  .review footer { font-size: .85rem; font-weight: 600; color: #1F2C7A; }
-  .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
-  .selection\:bg-brand-red ::selection, .selection\:bg-brand-red::selection { background: #1E6FD6; color: #fff; }
-  .hover\:text-brand-light:hover { color: #F1F6FC; }
-  .logo-img { height: 56px; width: auto; }
-  .logo-card { background: #fff; border-radius: 10px; padding: 10px 16px; display: inline-block; }
-  @media (min-width: 768px) { .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RD Couverture – Couvreur à Saint-Lô | Toiture, Zinguerie, Démoussage, Façade</title>
+<meta name="description" content="RD Couverture, entreprise familiale à Saint-Lô depuis 25 ans : couverture, recherche de fuite, zinguerie, démoussage et hydrofuge, nettoyage de façade. Déplacement et devis gratuits.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/conversion.css">
 </head>
-<body class="bg-white text-slate-800 antialiased selection:bg-brand-red selection:text-white">
+<body>
+<div class="top-strip"><span class="stars">★★★★★</span> 4,9/5 sur 39 avis Google · Assurance décennale · Basés à Saint-Gilles, près de Saint-Lô</div>
+<header class="hdr"><div class="wrap">
+<a href="index.html"><img class="logo" src="images/logo-rd-couverture.svg" alt="RD Couverture, accueil" width="141" height="60"></a>
+<nav class="nav" aria-label="Services"><a href="fuite.html">Couverture</a><a href="demoussage.html">Démoussage</a><a href="gouttieres.html">Zinguerie</a><a href="facade.html">Façade</a><a href="index.html#realisations">Réalisations</a></nav>
+<div class="hdr-actions">
+<a class="btn btn-blue" href="tel:0658844782"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="hide-mob">06 58 84 47 82</span><span class="hide-pc">Appeler</span></a>
+<a class="btn btn-wa hide-m" href="https://wa.me/33658844782?text=Bonjour%2C%20je%20vous%20envoie%20une%20photo%20pour%20un%20devis."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>WhatsApp</a>
+</div></div></header>
+<main>
 
-<!-- ================= EN-TÊTE ================= -->
-<header class="w-full bg-white border-b border-slate-100 sticky top-0 z-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-    <a aria-label="RD Couverture, accueil" class="flex items-center shrink-0" href="#">
-      <img alt="RD Couverture" class="logo-img" height="56" width="132" src="images/logo-rd-couverture.svg"/>
-    </a>
-
-    <nav class="hidden lg:flex items-center gap-7 text-[15px] font-medium text-slate-700">
-      <a class="hover:text-brand-red transition-colors" href="#prestations">Prestations</a>
-      <a class="hover:text-brand-red transition-colors" href="#realisations">Réalisations</a>
-      <a class="hover:text-brand-red transition-colors" href="#garantie">Garantie</a>
-      <a class="hover:text-brand-red transition-colors" href="#avis">Avis</a>
-      <a class="hover:text-brand-red transition-colors" href="#contact">Contact</a>
-    </nav>
-
-    <div class="flex items-center gap-3">
-      <a class="hidden sm:inline-flex items-center gap-2 border-2 border-brand-slate px-4 py-2 rounded text-brand-slate font-semibold text-sm hover:bg-brand-slate hover:text-white transition" href="tel:0658844782">
-        <i class="w-4 h-4" data-lucide="phone"></i><span>06 58 84 47 82</span>
-      </a>
-      <a class="inline-flex items-center whitespace-nowrap bg-brand-red hover:bg-brand-redHover text-white font-semibold text-sm px-4 sm:px-5 py-2.5 rounded shadow transition active:scale-95" data-open-devis href="#devis">Devis gratuit</a>
-      <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu" class="lg:hidden p-2 -mr-2 text-brand-slate" id="menu-toggle" type="button">
-        <i class="w-6 h-6" data-lucide="menu"></i>
-      </button>
-    </div>
-  </div>
-  <!-- Menu mobile -->
-  <nav class="hidden lg:hidden border-t border-slate-100 bg-white" id="mobile-menu">
-    <div class="px-4 py-3 flex flex-col text-base font-medium text-slate-700">
-      <a class="py-2.5" href="#prestations">Prestations</a>
-      <a class="py-2.5" href="#realisations">Réalisations</a>
-      <a class="py-2.5" href="#garantie">Garantie</a>
-      <a class="py-2.5" href="#avis">Avis</a>
-      <a class="py-2.5" href="#contact">Contact</a>
-      <a class="py-2.5 font-semibold text-brand-red" href="tel:0658844782">Appeler le 06 58 84 47 82</a>
-    </div>
-  </nav>
-</header>
-
-<!-- ================= HERO ================= -->
-<section class="relative bg-gradient-to-b from-brand-light to-white py-14 md:py-20 overflow-hidden border-b border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-    <div class="lg:col-span-6">
-      <p class="font-condensed text-sm font-semibold tracking-[0.2em] text-brand-red mb-3">Couverture · Zinguerie · Peinture</p>
-      <h1 class="font-condensed text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-brand-slate leading-[1.08] mb-5">
-        Toiture et couverture <span class="text-brand-red">à Saint-Lô</span>
-      </h1>
-      <p class="text-lg text-slate-600 leading-relaxed mb-6 max-w-xl">
-        Entreprise familiale, 25 ans d'expérience. Réparation et rénovation de toiture, zinguerie, démoussage et nettoyage de façade à Saint-Lô et dans les alentours. Déplacement et devis gratuits.
-      </p>
-      <a class="rating-badge mb-8" href="#avis">
-        <span class="stars" aria-hidden="true">★★★★★</span>
-        <span><strong>4,9/5</strong> sur Google · 39 avis</span>
-      </a>
-      <div class="flex flex-wrap gap-4">
-        <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-red hover:bg-brand-redHover text-white font-semibold px-7 py-3.5 rounded shadow-md transition active:scale-95" href="tel:0658844782">
-          <i class="w-4 h-4" data-lucide="phone"></i><span>Appeler maintenant</span>
-        </a>
-        <a class="w-full sm:w-auto inline-flex items-center justify-center border-2 border-brand-slate bg-white hover:bg-slate-50 text-brand-slate font-semibold px-8 py-3.5 rounded transition" data-open-devis href="#devis">Devis gratuit</a>
-      </div>
-    </div>
-    <div class="lg:col-span-6 flex justify-center lg:justify-end">
-      <figure class="relative w-full max-w-[680px] drop-shadow-xl">
-        <img alt="Utilitaire RD Couverture, couverture, zinguerie et peinture" class="w-full h-auto rounded-lg" height="900" width="1200" src="images/camion-rd-3.jpg"/>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PRESTATIONS ================= -->
-<section class="py-16 md:py-24 bg-white" id="prestations">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-3xl mb-12">
-      <h2 class="font-condensed text-3xl sm:text-4xl md:text-5xl font-bold text-brand-slate mb-4">Tout ce qui se passe <span class="text-brand-red">au-dessus de votre tête</span></h2>
-      <p class="text-slate-600 text-base sm:text-lg leading-relaxed">De l'ardoise cassée à la façade encrassée, une seule entreprise s'occupe de votre toit, de vos gouttières et de vos murs.</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <article class="bg-brand-light rounded-lg overflow-hidden border-t-4 border-brand-red flex flex-col">
-        <img alt="Réparation de toiture en tuiles, liteaux et écran sous-toiture" class="w-full h-48 object-cover" loading="lazy" src="images/reparation-toiture.jpg"/>
-        <div class="p-6">
-          <h3 class="font-condensed text-xl font-bold text-brand-slate mb-2 flex items-center gap-2"><i class="w-5 h-5 text-brand-red" data-lucide="house"></i>Couverture et réparation</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">Recherche et réparation de fuites, remplacement d'ardoises et de tuiles, réparation de cheminée, rénovation de toiture.</p>
-        </div>
-      </article>
-      <article class="bg-brand-light rounded-lg overflow-hidden border-t-4 border-brand-red flex flex-col">
-        <img alt="Gouttière et descente en alu sur une maison" class="w-full h-48 object-cover" loading="lazy" src="images/zinguerie.jpg"/>
-        <div class="p-6">
-          <h3 class="font-condensed text-xl font-bold text-brand-slate mb-2 flex items-center gap-2"><i class="w-5 h-5 text-brand-red" data-lucide="droplets"></i>Zinguerie</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">Gouttières en alu, PVC ou zinc, descentes, chéneaux et abergements : pose, remplacement et réparation.</p>
-        </div>
-      </article>
-      <article class="bg-brand-light rounded-lg overflow-hidden border-t-4 border-brand-red flex flex-col">
-        <img alt="Démoussage d'une toiture en ardoise" class="w-full h-48 object-cover" loading="lazy" src="images/demoussage.jpg"/>
-        <div class="p-6">
-          <h3 class="font-condensed text-xl font-bold text-brand-slate mb-2 flex items-center gap-2"><i class="w-5 h-5 text-brand-red" data-lucide="sparkles"></i>Démoussage et hydrofuge</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">Démoussage, traitement et peinture hydrofuge de vos tuiles et ardoises pour protéger durablement la toiture.</p>
-        </div>
-      </article>
-      <article class="bg-brand-light rounded-lg overflow-hidden border-t-4 border-brand-red flex flex-col">
-        <img alt="Façade propre après nettoyage" class="w-full h-48 object-cover" loading="lazy" src="images/facade-apres.jpg"/>
-        <div class="p-6">
-          <h3 class="font-condensed text-xl font-bold text-brand-slate mb-2 flex items-center gap-2"><i class="w-5 h-5 text-brand-red" data-lucide="paint-roller"></i>Façade et peinture</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">Nettoyage de façades et de pignons, peinture hydrofuge et rénovation des boiseries.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= DEVIS ================= -->
-<section class="py-16 md:py-24 bg-brand-light" id="devis">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="font-condensed text-3xl sm:text-4xl md:text-5xl font-bold text-brand-slate mb-6">Votre devis, <span class="text-brand-red">sans surprise</span></h2>
-    <p class="text-base sm:text-lg text-slate-700 leading-relaxed mb-6">Une fuite, de la mousse sur le toit, une façade encrassée ? On vient voir sur place, on inspecte la toiture et vous recevez un chiffrage clair :</p>
-    <ul class="space-y-3.5 mb-8 text-base text-slate-800">
-      <li class="flex items-start gap-3"><span class="w-2.5 h-2.5 bg-brand-red mt-2 shrink-0"></span><span>Un rappel rapide pour caler la visite</span></li>
-      <li class="flex items-start gap-3"><span class="w-2.5 h-2.5 bg-brand-red mt-2 shrink-0"></span><span>Déplacement et devis gratuits</span></li>
-      <li class="flex items-start gap-3"><span class="w-2.5 h-2.5 bg-brand-red mt-2 shrink-0"></span><span>Une inspection de la toiture sur place</span></li>
-      <li class="flex items-start gap-3"><span class="w-2.5 h-2.5 bg-brand-red mt-2 shrink-0"></span><span>Un devis détaillé, poste par poste</span></li>
-      <li class="flex items-start gap-3"><span class="w-2.5 h-2.5 bg-brand-red mt-2 shrink-0"></span><span>Nos attestations d'assurance jointes au devis</span></li>
-    </ul>
-    <a class="inline-block bg-brand-red hover:bg-brand-redHover text-white font-semibold text-base px-8 py-3.5 rounded shadow-sm transition active:scale-95" data-open-devis href="#devis">Demander mon devis</a>
-  </div>
-</section>
-
-<!-- ================= RÉALISATIONS (AVANT / APRÈS) ================= -->
-<section class="bg-brand-slate py-16 md:py-24 text-white" id="realisations">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-14">
-      <h2 class="font-condensed text-3xl sm:text-4xl md:text-5xl font-bold mb-4">Nos chantiers avant / après</h2>
-      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Des photos de nos vrais chantiers. Faites glisser le curseur pour comparer.</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-      <div class="bg-white rounded-lg overflow-hidden shadow-xl flex flex-col">
-        <div class="relative h-72 sm:h-80 w-full slider-container cursor-ew-resize">
-          <span class="absolute top-3 left-3 z-20 bg-black/85 text-white font-condensed text-xs tracking-wider px-2 py-0.5 rounded font-semibold">Avant</span>
-          <span class="absolute top-3 right-3 z-20 bg-brand-red text-white font-condensed text-xs tracking-wider px-2 py-0.5 rounded font-semibold">Après</span>
-          <img alt="Façade propre après nettoyage" class="slider-img" loading="lazy" src="images/facade-apres.jpg"/>
-          <div class="slider-overlay"><img alt="Façade tachée avant nettoyage" class="slider-img" loading="lazy" src="images/facade-avant.jpg"/></div>
-          <div class="slider-handle"><div class="slider-button"><i class="w-3.5 h-3.5" data-lucide="chevrons-left-right"></i></div></div>
-        </div>
-        <div class="p-4 text-center border-t border-slate-100 min-h-[72px] flex items-center justify-center">
-          <h3 class="font-condensed font-bold text-brand-slate text-lg leading-tight">Nettoyage de façade</h3>
-        </div>
-      </div>
-      <div class="bg-white rounded-lg overflow-hidden shadow-xl flex flex-col">
-        <div class="relative h-72 sm:h-80 w-full slider-container cursor-ew-resize">
-          <span class="absolute top-3 left-3 z-20 bg-black/85 text-white font-condensed text-xs tracking-wider px-2 py-0.5 rounded font-semibold">Avant</span>
-          <span class="absolute top-3 right-3 z-20 bg-brand-red text-white font-condensed text-xs tracking-wider px-2 py-0.5 rounded font-semibold">Après</span>
-          <img alt="Toiture en tuiles propre après démoussage" class="slider-img" loading="lazy" src="images/tuiles-apres.jpg"/>
-          <div class="slider-overlay"><img alt="Toiture en tuiles noircie avant démoussage" class="slider-img" loading="lazy" src="images/tuiles-avant.jpg"/></div>
-          <div class="slider-handle"><div class="slider-button"><i class="w-3.5 h-3.5" data-lucide="chevrons-left-right"></i></div></div>
-        </div>
-        <div class="p-4 text-center border-t border-slate-100 min-h-[72px] flex items-center justify-center">
-          <h3 class="font-condensed font-bold text-brand-slate text-lg leading-tight">Démoussage de toiture en tuiles</h3>
-        </div>
-      </div>
-      <div class="bg-white rounded-lg overflow-hidden shadow-xl flex flex-col">
-        <div class="relative h-72 sm:h-80 w-full slider-container cursor-ew-resize">
-          <span class="absolute top-3 left-3 z-20 bg-black/85 text-white font-condensed text-xs tracking-wider px-2 py-0.5 rounded font-semibold">Pendant</span>
-          <span class="absolute top-3 right-3 z-20 bg-brand-red text-white font-condensed text-xs tracking-wider px-2 py-0.5 rounded font-semibold">Après</span>
-          <img alt="Ardoises traitées avec un hydrofuge coloré" class="slider-img" loading="lazy" src="images/ardoise-apres.jpg"/>
-          <div class="slider-overlay"><img alt="Démoussage d'une toiture en ardoise" class="slider-img" loading="lazy" src="images/ardoise-pendant.jpg"/></div>
-          <div class="slider-handle"><div class="slider-button"><i class="w-3.5 h-3.5" data-lucide="chevrons-left-right"></i></div></div>
-        </div>
-        <div class="p-4 text-center border-t border-slate-100 min-h-[72px] flex items-center justify-center">
-          <h3 class="font-condensed font-bold text-brand-slate text-lg leading-tight">Démoussage et hydrofuge sur ardoise</h3>
-        </div>
-      </div>
-      <div class="bg-white rounded-lg overflow-hidden shadow-xl flex flex-col">
-        <div class="relative h-72 sm:h-80 w-full slider-container cursor-ew-resize">
-          <span class="absolute top-3 left-3 z-20 bg-black/85 text-white font-condensed text-xs tracking-wider px-2 py-0.5 rounded font-semibold">Avant</span>
-          <span class="absolute top-3 right-3 z-20 bg-brand-red text-white font-condensed text-xs tracking-wider px-2 py-0.5 rounded font-semibold">Après</span>
-          <img alt="Pignon jaune propre après nettoyage" class="slider-img" loading="lazy" src="images/pignon-apres.jpg"/>
-          <div class="slider-overlay"><img alt="Pignon jaune taché avant nettoyage" class="slider-img" loading="lazy" src="images/pignon-avant.jpg"/></div>
-          <div class="slider-handle"><div class="slider-button"><i class="w-3.5 h-3.5" data-lucide="chevrons-left-right"></i></div></div>
-        </div>
-        <div class="p-4 text-center border-t border-slate-100 min-h-[72px] flex items-center justify-center">
-          <h3 class="font-condensed font-bold text-brand-slate text-lg leading-tight">Nettoyage de pignon</h3>
-        </div>
-      </div>
-    </div>
-
-    <h3 class="font-condensed text-2xl sm:text-3xl font-bold mb-6">Sur nos chantiers</h3>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-      <figure class="relative overflow-hidden rounded-lg group ">
-        <img alt="Toiture en ardoise" class="w-full h-full object-cover aspect-[4/3] transition-transform duration-500 group-hover:scale-105" loading="lazy" src="images/toiture-ardoise-2.jpg"/>
-        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent text-white text-sm font-medium px-4 pt-8 pb-3">Toiture en ardoise</figcaption>
-      </figure>
-      <figure class="relative overflow-hidden rounded-lg group ">
-        <img alt="Notre utilitaire sur chantier" class="w-full h-full object-cover aspect-[4/3] transition-transform duration-500 group-hover:scale-105" loading="lazy" src="images/camion-chantier-2.jpg"/>
-        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent text-white text-sm font-medium px-4 pt-8 pb-3">Notre utilitaire sur chantier</figcaption>
-      </figure>
-      <figure class="relative overflow-hidden rounded-lg group ">
-        <img alt="Hydrofuge coloré sur ardoise" class="w-full h-full object-cover aspect-[4/3] transition-transform duration-500 group-hover:scale-105" loading="lazy" src="images/hydrofuge-ardoise.jpg"/>
-        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent text-white text-sm font-medium px-4 pt-8 pb-3">Hydrofuge coloré sur ardoise</figcaption>
-      </figure>
-      <figure class="relative overflow-hidden rounded-lg group ">
-        <img alt="Réparation de toiture en tuiles" class="w-full h-full object-cover aspect-[4/3] transition-transform duration-500 group-hover:scale-105" loading="lazy" src="images/reparation-toiture.jpg"/>
-        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent text-white text-sm font-medium px-4 pt-8 pb-3">Réparation de toiture</figcaption>
-      </figure>
-    </div>
-    <div class="flex justify-center">
-      <a class="px-7 py-3 rounded bg-brand-red hover:bg-brand-redHover text-white font-semibold text-sm shadow-md transition active:scale-95" data-open-devis href="#devis">Devis gratuit</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= GARANTIE ================= -->
-<section class="py-16 md:py-24 bg-white" id="garantie">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-5 gap-8 items-stretch">
-    <figure class="md:col-span-2 relative rounded-lg overflow-hidden shadow-lg min-h-[340px]">
-      <img alt="L'équipe RD Couverture sur un chantier de toiture et de peinture" class="absolute inset-0 w-full h-full object-cover" loading="lazy" src="images/equipe-2.jpg"/>
-      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent text-white px-5 pt-10 pb-4">
-        <span class="font-condensed text-xl font-bold block">Une entreprise familiale</span>
-        <span class="text-sm text-white/85">Basée à Saint-Gilles, à côté de Saint-Lô</span>
-      </figcaption>
-    </figure>
-    <div class="md:col-span-3 flex flex-col gap-6">
-      <div class="bg-brand-light rounded-r-lg p-8 border-l-[6px] border-brand-red flex-1">
-        <h3 class="font-condensed font-bold text-2xl sm:text-3xl text-brand-slate mb-3">25 ans de métier</h3>
-        <p class="text-slate-700 leading-relaxed text-sm sm:text-base">Depuis 25 ans, on réalise vos travaux de couverture avec le plus grand soin : chantiers propres, délais tenus et respect du style de chaque maison.</p>
-      </div>
-      <div class="bg-brand-light rounded-r-lg p-8 border-l-[6px] border-brand-red flex-1">
-        <h3 class="font-condensed font-bold text-2xl sm:text-3xl text-brand-slate mb-3">Une garantie écrite</h3>
-        <p class="text-slate-700 leading-relaxed text-sm sm:text-base">Nos travaux de couverture sont couverts par notre assurance décennale. Les attestations d'assurance sont jointes à votre devis, noir sur blanc.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= AVIS GOOGLE ================= -->
-<section class="py-16 md:py-24 bg-brand-light" id="avis">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <h2 class="font-condensed text-3xl sm:text-4xl md:text-5xl font-bold text-brand-slate mb-4">Ils nous ont <span class="text-brand-red">fait confiance</span></h2>
-      <p class="text-slate-600 text-base sm:text-lg"><span class="stars" aria-hidden="true">★★★★★</span> <strong class="text-brand-slate">4,9/5</strong> sur 39 avis Google</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <blockquote class="review">
-        <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span>
-        <p>« Il sont intervenue pour le changement complet de ma toiture en ardoise naturelle le résultat et impeccable… »</p>
-        <footer>Amanda S. · avis Google</footer>
-      </blockquote>
-      <blockquote class="review">
-        <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span>
-        <p>« Travaux de renovation complete de la couverture sur une maison ancienne. L equipe a respecté le style du batiment tout en refaisant l etancheité. Chantier de 5 jours propre et bien organisé. »</p>
-        <footer>Julien G. · avis Google</footer>
-      </blockquote>
-      <blockquote class="review">
-        <span class="stars" aria-label="5 étoiles sur 5">★★★★★</span>
-        <p>« RD Couverture offre un service fiable et rapide. Les artisans sont expérimentés et attentifs aux détails. Résultat impeccable et chantier propre après travaux. »</p>
-        <footer>Jean-Marc D. · avis Google</footer>
-      </blockquote>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PIED DE PAGE ================= -->
-<footer class="bg-brand-slateDark text-white pt-16 pb-8" id="contact">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
-    <div class="logo-card mb-6">
-      <img alt="RD Couverture" class="logo-img" height="56" width="132" src="images/logo-rd-couverture.svg"/>
-    </div>
-    <h2 class="font-condensed text-3xl sm:text-4xl md:text-5xl font-bold mb-8">Un toit sain, une maison au sec</h2>
-    <div class="flex flex-wrap items-center justify-center gap-4 mb-10 w-full sm:w-auto">
-      <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-redHover text-white font-semibold text-base px-8 py-3.5 rounded shadow transition active:scale-95" href="tel:0658844782">
-        <i class="w-4 h-4" data-lucide="phone"></i><span>06 58 84 47 82</span>
-      </a>
-      <a class="w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-slate-100 text-brand-red font-semibold text-base px-9 py-3.5 rounded shadow transition" data-open-devis href="#devis">Devis gratuit</a>
-    </div>
-    <p class="text-slate-300 text-sm font-medium mb-1" id="zones">Zone d'intervention</p>
-    <p class="text-slate-200 text-sm mb-6 max-w-2xl">Saint-Lô, Saint-Gilles, Agneaux, Saint-Georges-Montcocq, Canisy, Marigny-le-Lozon, Pont-Hébert, Condé-sur-Vire, Torigny-les-Villes et tous les alentours de Saint-Lô</p>
-    <div class="text-slate-400 text-xs sm:text-sm flex flex-wrap items-center justify-center gap-2 mb-12">
-      <a class="hover:underline" href="mailto:rdcouverture.contact@gmail.com">rdcouverture.contact@gmail.com</a>
-      <span>·</span><span>34 La Bijude, 50180 Saint-Gilles</span>
-      <span>·</span><a class="hover:underline" href="#realisations">Réalisations</a>
-      <span>·</span><a class="hover:underline" href="#">Mentions légales</a>
-      <span>·</span><a class="hover:underline" href="confidentialite.html">Confidentialité</a>
-      <span>·</span><button class="hover:underline" data-cookie-settings type="button">Gérer les cookies</button>
-    </div>
-  </div>
-  <div class="border-t border-white/10 pt-6">
-    <p class="text-center font-condensed text-xs sm:text-sm tracking-wider text-slate-500">RD Couverture 2026 · Saint-Gilles (50180) · SIREN 814 487 716</p>
-  </div>
-</footer>
-
-<!-- ================= FENÊTRE DE DEVIS ================= -->
-<div aria-labelledby="devis-title" aria-modal="true" class="fixed inset-0 z-[100] hidden items-start sm:items-center justify-center overflow-y-auto px-4 py-8" id="devis-modal" role="dialog">
-  <div class="fixed inset-0 bg-slate-900/60" data-close-devis></div>
-  <div class="relative w-full max-w-xl">
-    <div class="bg-[#F2F2F2] rounded-md overflow-hidden shadow-2xl">
-      <div class="bg-brand-slateDark px-6 sm:px-8 py-5 flex items-center justify-between">
-        <h2 class="font-condensed text-2xl sm:text-3xl font-bold text-white" id="devis-title">Votre projet</h2>
-        <button aria-label="Fermer" class="devis-btn text-white/90 hover:text-white p-1 -mr-1 rounded" data-close-devis type="button"><i class="w-7 h-7" data-lucide="x"></i></button>
-      </div>
-      <form class="px-6 sm:px-8 py-7" id="devis-form" novalidate>
-        <input aria-hidden="true" autocomplete="off" class="hidden" name="site_web" tabindex="-1" type="text"/>
-        <!-- Étape 1 -->
-        <div data-step="1">
-          <fieldset class="mb-6">
-            <legend class="text-lg font-bold text-slate-900 mb-3">Quel type de bien ?</legend>
-            <div class="grid grid-cols-2 gap-px bg-slate-300 border border-slate-300">
-              <button aria-pressed="false" class="devis-opt" data-group="bien" data-value="Maison" type="button">Maison</button>
-              <button aria-pressed="false" class="devis-opt" data-group="bien" data-value="Local pro / immeuble" type="button">Local pro</button>
-            </div>
-          </fieldset>
-          <fieldset class="mb-8">
-            <legend class="text-lg font-bold text-slate-900 mb-3">Quels travaux ?</legend>
-            <div class="grid grid-cols-2 gap-px bg-slate-300 border border-slate-300">
-              <button aria-pressed="false" class="devis-opt" data-group="travaux" data-value="Réparation / fuite" type="button">Réparation / fuite</button>
-              <button aria-pressed="false" class="devis-opt" data-group="travaux" data-value="Rénovation de toiture" type="button">Rénovation</button>
-              <button aria-pressed="false" class="devis-opt" data-group="travaux" data-value="Démoussage / hydrofuge" type="button">Démoussage</button>
-              <button aria-pressed="false" class="devis-opt" data-group="travaux" data-value="Zinguerie / gouttières" type="button">Zinguerie</button>
-              <button aria-pressed="false" class="devis-opt" data-group="travaux" data-value="Façade / peinture" type="button">Façade / peinture</button>
-              <button aria-pressed="false" class="devis-opt" data-group="travaux" data-value="Autre" type="button">Autre</button>
-            </div>
-          </fieldset>
-          <button class="devis-btn w-full py-4 text-lg font-semibold text-white bg-slate-400 cursor-not-allowed transition-colors" disabled id="devis-next" type="button">Suivant</button>
-        </div>
-        <!-- Étape 2 -->
-        <div class="hidden" data-step="2">
-          <div class="grid grid-cols-2 gap-px bg-slate-300 border border-slate-300 mb-8">
-            <label class="sr-only" for="d-prenom">Prénom</label>
-            <input autocomplete="given-name" class="devis-input" id="d-prenom" name="prenom" placeholder="Prénom *" required type="text"/>
-            <label class="sr-only" for="d-nom">Nom</label>
-            <input autocomplete="family-name" class="devis-input" id="d-nom" name="nom" placeholder="Nom *" required type="text"/>
-            <label class="sr-only" for="d-email">Email</label>
-            <input autocomplete="email" class="devis-input col-span-2" id="d-email" name="email" placeholder="Email *" required type="email"/>
-            <label class="sr-only" for="d-tel">Téléphone</label>
-            <input autocomplete="tel" class="devis-input col-span-2" id="d-tel" inputmode="tel" name="telephone" pattern="^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.\-]*\d{2}){4}$" placeholder="Téléphone *" required type="tel"/>
-            <label class="sr-only" for="d-cp">Code postal du chantier</label>
-            <input autocomplete="postal-code" class="devis-input col-span-2" id="d-cp" inputmode="numeric" maxlength="5" name="code_postal" pattern="\d{5}" placeholder="Code postal du chantier *" required type="text"/>
-          </div>
-          <p class="hidden -mt-5 mb-5 text-sm font-medium text-red-600" id="devis-error" role="alert"></p>
-          <div class="grid grid-cols-2 gap-px bg-slate-600">
-            <button class="devis-btn py-4 text-lg font-semibold text-white bg-brand-slateDark hover:bg-black transition-colors" id="devis-back" type="button">Retour</button>
-            <button class="devis-btn py-4 text-lg font-semibold text-white bg-brand-slateDark hover:bg-brand-red transition-colors" id="devis-submit" type="submit">Envoyer</button>
-          </div>
-        </div>
-        <!-- Étape 3 -->
-        <div class="hidden text-center py-4" data-step="3">
-          <div class="mx-auto mb-5 w-16 h-16 rounded-full bg-brand-red text-white flex items-center justify-center"><i class="w-8 h-8" data-lucide="check"></i></div>
-          <p class="text-xl font-bold text-slate-900 mb-2">Merci, votre demande est bien partie !</p>
-          <p class="text-slate-700 mb-7">On vous rappelle rapidement pour caler la visite. Pour une urgence (fuite, tuiles envolées), appelez directement le <a class="font-semibold text-brand-red hover:underline whitespace-nowrap" href="tel:0658844782">06 58 84 47 82</a>.</p>
-          <button class="devis-btn w-full py-4 text-lg font-semibold text-white bg-brand-slateDark hover:bg-black transition-colors" data-close-devis type="button">Fermer</button>
-        </div>
-      </form>
-    </div>
-    <p class="mt-5 text-center text-sm font-medium leading-relaxed text-white">
-      En envoyant ce formulaire, vous acceptez d'être recontacté par téléphone, par SMS ou par email au sujet de votre projet. Vos données ne sont ni revendues ni transmises à des tiers à des fins commerciales, et vous pouvez demander leur suppression à tout moment. <a class="underline hover:text-brand-light" href="confidentialite.html">Politique de confidentialité</a>.
-    </p>
-  </div>
+<section class="hero"><img src="images/toiture-ardoise-2.jpg" alt="" fetchpriority="high"><div class="wrap">
+<div class="hero-text">
+<span class="badge"><span class="stars">★★★★★</span>4,9/5 · 39 avis Google</span>
+<span class="eyebrow">Couverture · Zinguerie · Façade</span>
+<h1>Votre couvreur à Saint-Lô<br><span class="hl">Devis gratuit.</span></h1>
+<p class="lead">Entreprise familiale, 25 ans d’expérience. Réparation et rénovation de toiture, zinguerie, démoussage et nettoyage de façade à Saint-Lô et dans les alentours.</p>
+<div class="btn-row hide-mob"><a class="btn btn-white" href="tel:0658844782"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>06 58 84 47 82</a><a class="btn btn-wa" href="https://wa.me/33658844782?text=Bonjour%2C%20je%20vous%20envoie%20une%20photo%20pour%20un%20devis."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>Envoyer une photo sur WhatsApp</a></div>
 </div>
-
-<!-- ================= SCRIPTS ================= -->
-<script>
-  if (window.lucide) lucide.createIcons();
-
-  // Menu mobile
-  (() => {
-    const btn = document.getElementById('menu-toggle');
-    const menu = document.getElementById('mobile-menu');
-    btn.addEventListener('click', () => {
-      const open = menu.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', open);
-    });
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      menu.classList.remove('is-open');
-      btn.setAttribute('aria-expanded', 'false');
-    }));
-  })();
-
-  // Curseurs avant / après
-  document.querySelectorAll('.slider-container').forEach(slider => {
-    const overlay = slider.querySelector('.slider-overlay');
-    const handle = slider.querySelector('.slider-handle');
-    const inner = overlay.firstElementChild;
-    const matchWidth = () => { inner.style.width = slider.offsetWidth + 'px'; };
-    matchWidth();
-    window.addEventListener('resize', matchWidth);
-    let dragging = false;
-    const update = e => {
-      const rect = slider.getBoundingClientRect();
-      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-      const pct = Math.max(0, Math.min(100, x / rect.width * 100));
-      overlay.style.width = pct + '%';
-      handle.style.left = pct + '%';
-    };
-    slider.addEventListener('mousedown', e => { dragging = true; update(e); });
-    window.addEventListener('mousemove', e => { if (dragging) update(e); });
-    window.addEventListener('mouseup', () => { dragging = false; });
-    slider.addEventListener('touchstart', e => { dragging = true; update(e); }, { passive: true });
-    window.addEventListener('touchmove', e => { if (dragging) update(e); }, { passive: true });
-    window.addEventListener('touchend', () => { dragging = false; });
-  });
-</script>
-<script>
-  // ============================================================
-  // ENVOI DU FORMULAIRE via Web3Forms (https://web3forms.com)
-  // Les demandes arrivent par email à l'adresse liée à cette clé.
-  // ============================================================
-  const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
-  const WEB3FORMS_KEY = ''; // À REMPLIR : clé Web3Forms liée à l'email de RD Couverture;
-
-  (() => {
-    const modal = document.getElementById('devis-modal');
-    const form = document.getElementById('devis-form');
-    const title = document.getElementById('devis-title');
-    const nextBtn = document.getElementById('devis-next');
-    const backBtn = document.getElementById('devis-back');
-    const submitBtn = document.getElementById('devis-submit');
-    const errorBox = document.getElementById('devis-error');
-    const steps = form.querySelectorAll('[data-step]');
-    const titles = { 1: 'Votre projet', 2: 'Vos coordonnées', 3: 'Demande envoyée' };
-    const choice = { bien: '', travaux: '' };
-    let lastTrigger = null, currentStep = 1;
-
-    function showStep(n) {
-      currentStep = n;
-      steps.forEach(s => s.classList.toggle('hidden', s.dataset.step !== String(n)));
-      title.textContent = titles[n];
-      const first = form.querySelector(`[data-step="${n}"] input, [data-step="${n}"] button`);
-      if (first) first.focus({ preventScroll: true });
-    }
-    function openModal(e) {
-      if (e) e.preventDefault();
-      lastTrigger = e ? e.currentTarget : null;
-      if (currentStep === 3) resetForm();
-      modal.classList.add('is-open');
-      document.body.style.overflow = 'hidden';
-      showStep(currentStep);
-    }
-    function closeModal() {
-      modal.classList.remove('is-open');
-      document.body.style.overflow = '';
-      if (lastTrigger) lastTrigger.focus({ preventScroll: true });
-    }
-    function resetForm() {
-      form.reset();
-      choice.bien = choice.travaux = '';
-      form.querySelectorAll('.devis-opt').forEach(b => b.setAttribute('aria-pressed', 'false'));
-      form.querySelectorAll('.devis-input').forEach(i => i.removeAttribute('aria-invalid'));
-      hideError(); updateNext(); currentStep = 1;
-    }
-    function updateNext() {
-      const ready = !!(choice.bien && choice.travaux);
-      nextBtn.disabled = !ready;
-      nextBtn.classList.toggle('bg-slate-400', !ready);
-      nextBtn.classList.toggle('cursor-not-allowed', !ready);
-      nextBtn.classList.toggle('bg-brand-red', ready);
-      nextBtn.classList.toggle('hover:bg-brand-redHover', ready);
-    }
-    function showError(msg) { errorBox.textContent = msg; errorBox.classList.remove('hidden'); }
-    function hideError() { errorBox.textContent = ''; errorBox.classList.add('hidden'); }
-
-    document.querySelectorAll('[data-open-devis]').forEach(el => el.addEventListener('click', openModal));
-    modal.querySelectorAll('[data-close-devis]').forEach(el => el.addEventListener('click', closeModal));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
-
-    form.querySelectorAll('.devis-opt').forEach(btn => btn.addEventListener('click', () => {
-      const g = btn.dataset.group;
-      form.querySelectorAll(`.devis-opt[data-group="${g}"]`).forEach(b => b.setAttribute('aria-pressed', 'false'));
-      btn.setAttribute('aria-pressed', 'true');
-      choice[g] = btn.dataset.value;
-      updateNext();
-    }));
-    nextBtn.addEventListener('click', () => { if (!nextBtn.disabled) showStep(2); });
-    backBtn.addEventListener('click', () => { hideError(); showStep(1); });
-    form.querySelectorAll('.devis-input').forEach(i => i.addEventListener('input', () => i.removeAttribute('aria-invalid')));
-
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      hideError();
-      let firstInvalid = null;
-      form.querySelectorAll('.devis-input').forEach(input => {
-        input.value = input.value.trim();
-        const ok = input.checkValidity();
-        input.setAttribute('aria-invalid', ok ? 'false' : 'true');
-        if (!ok && !firstInvalid) firstInvalid = input;
-      });
-      if (firstInvalid) {
-        const msgs = {
-          'd-email': 'Vérifiez votre adresse email.',
-          'd-tel': 'Vérifiez votre numéro de téléphone (ex : 06 12 34 56 78).',
-          'd-cp': 'Le code postal doit contenir 5 chiffres.'
-        };
-        showError(firstInvalid.value ? (msgs[firstInvalid.id] || 'Merci de compléter ce champ.') : 'Merci de remplir tous les champs obligatoires.');
-        firstInvalid.focus();
-        return;
-      }
-      if (form.site_web.value) { showStep(3); return; }
-
-      const data = {
-        access_key: WEB3FORMS_KEY,
-        subject: `Demande de devis toiture – ${form.prenom.value} ${form.nom.value} (${form.code_postal.value})`,
-        from_name: 'Site RD Couverture',
-        'Type de bien': choice.bien,
-        'Travaux': choice.travaux,
-        'Prénom': form.prenom.value,
-        'Nom': form.nom.value,
-        email: form.email.value,
-        'Téléphone': form.telephone.value,
-        'Code postal du chantier': form.code_postal.value,
-        'Source': window.rdSource ? window.rdSource() : 'Inconnue'
-      };
-
-      if (!WEB3FORMS_KEY) { showError("Le formulaire n'est pas encore activé. Appelez-nous au 06 58 84 47 82."); return; }
-      submitBtn.disabled = true; submitBtn.textContent = 'Envoi…';
-      try {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || json.success === false) throw new Error(json.message || ('HTTP ' + res.status));
-        if (window.rdLead) window.rdLead();
-        showStep(3);
-      } catch (err) {
-        showError("L'envoi n'a pas fonctionné. Réessayez ou appelez-nous au 06 58 84 47 82.");
-      } finally {
-        submitBtn.disabled = false; submitBtn.textContent = 'Envoyer';
-      }
-    });
-  })();
-</script>
-<!-- ================= BANDEAU COOKIES + PIXEL META ================= -->
-<div aria-label="Cookies" class="cookie-banner" hidden id="cookie-banner" role="dialog">
-  <p>Nous utilisons un cookie de mesure Facebook (pixel Meta) pour savoir combien de demandes de devis viennent de nos publicités. Il n'est déposé que si vous l'acceptez.</p>
-  <div class="cookie-actions">
-    <button data-cookie-refuse type="button">Refuser</button>
-    <button data-cookie-accept type="button">Accepter</button>
-  </div>
+<div class="card" id="devis" data-lead-card>
+<form novalidate>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="card-hd"><span class="cond">Votre devis gratuit</span><small>30 secondes</small></div>
+<div class="who"><img src="images/camion-rd-3.jpg" alt="" width="44" height="44"><div><b>Un couvreur de l’équipe vous rappelle</b><br><span>Entreprise familiale · 25 ans de métier</span></div></div>
+<label class="f">Vos travaux<select name="travaux"><option selected>Réparation / fuite</option><option>Rénovation de toiture</option><option>Démoussage / hydrofuge</option><option>Gouttières / zinguerie</option><option>Façade / peinture</option><option>Autre</option></select></label>
+<div class="grid2"><label class="f">Prénom<input name="prenom" id="h-p" type="text" autocomplete="given-name" placeholder="Prénom" required></label><label class="f">Code postal<input name="code_postal" id="h-c" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="50000" required></label></div>
+<label class="f">Téléphone<input name="telephone" id="h-t" type="tel" autocomplete="tel" pattern="[0-9 .+()-]{10,}" placeholder="06 12 34 56 78" required></label>
+<input class="sr" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="err" role="alert" hidden></div>
+<button class="btn btn-blue btn-lg btn-block" type="submit">Recevoir mon devis gratuit</button>
+<div class="fine"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Sans engagement · déplacement gratuit</div>
+<p class="legal">En envoyant ce formulaire, vous acceptez d’être recontacté au sujet de votre projet. Vos données ne sont ni revendues ni transmises. <a href="confidentialite.html">Confidentialité</a>.</p>
+</div></form>
+<div class="done" hidden><div class="ok"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><b>C’est envoyé&#160;!</b><p>On vous rappelle rapidement pour caler la visite. Pour une urgence (fuite, ardoises envolées), appelez directement le <a href="tel:0658844782"><b style="font-size:inherit">06 58 84 47 82</b></a>.</p><button class="back" type="button" data-again>Refaire une demande</button></div>
 </div>
-<script>
-  (() => {
-    const PIXEL_ID = ''; // À REMPLIR : identifiant du pixel Meta de RD Couverture (vide = pas de pixel ni de bandeau);
-    const KEY = 'rd_cookies';
-
-    // Provenance du visiteur (ajoutée à chaque demande de devis)
-    try {
-      const p = new URLSearchParams(location.search);
-      const src = p.get('utm_source') || (p.get('fbclid') ? 'facebook' : '') || (p.get('gclid') ? 'google' : '');
-      if (src) {
-        const camp = p.get('utm_campaign');
-        sessionStorage.setItem('rd_source', src + (camp ? ' / ' + camp : ''));
-      } else if (!sessionStorage.getItem('rd_source')) {
-        let r = 'Direct';
-        if (document.referrer && !document.referrer.includes(location.hostname)) {
-          try { r = new URL(document.referrer).hostname; } catch (e) {}
-        }
-        sessionStorage.setItem('rd_source', r);
-      }
-    } catch (e) {}
-    window.rdSource = () => {
-      try { return sessionStorage.getItem('rd_source') || 'Direct'; } catch (e) { return 'Inconnue'; }
-    };
-
-    // Pixel Meta, chargé seulement après accord
-    let loaded = false;
-    function loadPixel() {
-      if (loaded || !PIXEL_ID) return;
-      loaded = true;
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', PIXEL_ID);
-      fbq('track', 'PageView');
-    }
-    window.rdLead = () => { if (loaded && window.fbq) fbq('track', 'Lead'); };
-
-    const banner = document.getElementById('cookie-banner');
-    const getChoice = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
-    const setChoice = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
-    const choice = getChoice();
-    if (!PIXEL_ID) { document.querySelectorAll('[data-cookie-settings]').forEach(b => { const sep = b.previousElementSibling; if (sep) sep.remove(); b.remove(); }); return; }
-    if (choice === 'accepte') loadPixel();
-    else if (choice !== 'refuse') banner.hidden = false;
-
-    banner.querySelector('[data-cookie-accept]').addEventListener('click', () => {
-      setChoice('accepte'); banner.hidden = true; loadPixel();
-    });
-    banner.querySelector('[data-cookie-refuse]').addEventListener('click', () => {
-      setChoice('refuse'); banner.hidden = true;
-      if (loaded) location.reload();
-    });
-    document.querySelectorAll('[data-cookie-settings]').forEach(b => b.addEventListener('click', () => { banner.hidden = false; }));
-  })();
-</script>
+<div class="btn-row hide-pc"><a class="btn btn-white" href="tel:0658844782"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Appeler</a><a class="btn btn-wa" href="https://wa.me/33658844782?text=Bonjour%2C%20je%20vous%20envoie%20une%20photo%20pour%20un%20devis."><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>WhatsApp</a></div>
+</div></section>
+<section class="sec tint"><div class="wrap">
+<div class="center" style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Nos services</span><h2>Quel est votre besoin&#160;?</h2></div>
+<div class="svc"><a href="fuite.html"><img src="images/reparation-toiture.jpg" alt="" loading="lazy"><span><strong>Couverture et réparation</strong><small>Recherche de fuites, ardoises et tuiles, cheminée, rénovation de toiture.</small><em>Voir et demander un devis →</em></span></a><a href="demoussage.html"><img src="images/demoussage.jpg" alt="" loading="lazy"><span><strong>Démoussage et hydrofuge</strong><small>Démoussage, traitement et peinture hydrofuge des tuiles et ardoises.</small><em>Voir et demander un devis →</em></span></a><a href="gouttieres.html"><img src="images/zinguerie.jpg" alt="" loading="lazy"><span><strong>Zinguerie</strong><small>Gouttières alu, PVC ou zinc, descentes, chéneaux et abergements.</small><em>Voir et demander un devis →</em></span></a><a href="facade.html"><img src="images/facade-apres.jpg" alt="" loading="lazy"><span><strong>Façade et peinture</strong><small>Nettoyage de façades et pignons, peinture hydrofuge, boiseries.</small><em>Voir et demander un devis →</em></span></a></div>
+</div></section>
+<section class="sec" style="padding-top:24px;padding-bottom:24px"><div class="wrap"><div class="trust">
+<div><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Assurance<br class="hide-pc"> décennale</span></div>
+<div><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span><span>25 ans<br class="hide-pc"> de métier</span></div>
+<div><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Basés à<br class="hide-pc"> Saint-Gilles</span></div>
+</div></div></section>
+<section class="sec tint" id="realisations"><div class="wrap">
+<div class="center" style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Nos réalisations</span><h2>Le résultat parle pour nous</h2></div>
+<div class="bas" style="display:flex;flex-direction:column;gap:20px"><figure class="ba"><div><div><img src="images/tuiles-avant.jpg" alt="Toiture en tuiles couverte de mousse, avant travaux" loading="lazy"><span>AVANT</span></div><div><img src="images/tuiles-apres.jpg" alt="Même toiture après démoussage" loading="lazy"><span>APRÈS</span></div></div><figcaption>Démoussage d’une toiture en tuiles</figcaption></figure><figure class="ba"><div><div><img src="images/pignon-avant.jpg" alt="Pignon encrassé, avant nettoyage" loading="lazy"><span>AVANT</span></div><div><img src="images/pignon-apres.jpg" alt="Même pignon après nettoyage" loading="lazy"><span>APRÈS</span></div></div><figcaption>Nettoyage de pignon</figcaption></figure></div>
+<div class="gal"><figure><img src="images/toiture-ardoise-2.jpg" alt="Toiture en ardoise" loading="lazy"><figcaption>Toiture en ardoise</figcaption></figure><figure><img src="images/hydrofuge-ardoise.jpg" alt="Hydrofuge coloré sur ardoise" loading="lazy"><figcaption>Hydrofuge coloré sur ardoise</figcaption></figure><figure><img src="images/couverture.jpg" alt="Chantier de couverture" loading="lazy"><figcaption>Chantier de couverture</figcaption></figure><figure><img src="images/camion-chantier-2.jpg" alt="Notre utilitaire sur chantier" loading="lazy"><figcaption>Notre utilitaire sur chantier</figcaption></figure></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="score"><b>4,9</b><div><span class="stars">★★★★★</span><small>39 avis Google</small></div></div>
+<div class="reviews"><blockquote class="rev"><span class="stars">★★★★★</span><p>« Travaux de rénovation complète de la couverture sur une maison ancienne. L’équipe a respecté le style du bâtiment tout en refaisant l’étanchéité. Chantier de 5 jours propre et bien organisé. »</p><cite>Julien G. · avis Google</cite></blockquote><blockquote class="rev"><span class="stars">★★★★★</span><p>« RD Couverture offre un service fiable et rapide. Les artisans sont expérimentés et attentifs aux détails. Résultat impeccable et chantier propre après travaux. »</p><cite>Jean-Marc D. · avis Google</cite></blockquote><blockquote class="rev"><span class="stars">★★★★★</span><p>« Il sont intervenue pour le changement complet de ma toiture en ardoise naturelle le résultat et impeccable… »</p><cite>Amanda S. · avis Google</cite></blockquote></div>
+</div></section>
+<section class="sec tint"><div class="wrap">
+<h2 class="center">Comment ça se passe</h2>
+<div class="steps">
+<div><span class="num">1</span><div><b>Vous décrivez votre besoin</b><small>30 secondes, sans engagement.</small></div></div>
+<div><span class="num">2</span><div><b>On vous rappelle rapidement</b><small>Pour comprendre le problème et caler la visite.</small></div></div>
+<div><span class="num">3</span><div><b>Inspection et devis gratuits</b><small>Devis détaillé poste par poste, attestations d’assurance jointes.</small></div></div>
+</div></div></section>
+<section class="sec"><div class="wrap">
+<span class="eyebrow">Zone d’intervention</span><h2>Saint-Lô et tous les alentours</h2>
+<div class="zone"><span>Saint-Lô</span><span>Saint-Gilles</span><span>Agneaux</span><span>Saint-Georges-Montcocq</span><span>Canisy</span><span>Marigny-le-Lozon</span><span>Pont-Hébert</span><span>Condé-sur-Vire</span><span>Torigny-les-Villes</span></div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="cta-box"><div style="display:flex;flex-direction:column;gap:8px"><h2>Un toit sain, une maison au sec</h2><p style="color:#DCE6F7;font-size:16px;line-height:1.5">On inspecte votre toiture sur place et vous recevez un devis clair, poste par poste.</p></div>
+<div class="btns" style="display:flex;flex-direction:column;gap:10px"><a class="btn btn-white btn-lg" href="#devis">Demander mon devis gratuit<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn-blue btn-lg" href="tel:0658844782"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>06 58 84 47 82</a></div></div></section>
+</main>
+<footer class="ftr"><div class="wrap">
+<div class="cond">RD Couverture</div>
+<div>34 La Bijude, 50180 Saint-Gilles</div>
+<div><a href="tel:0658844782">06 58 84 47 82</a> · <a href="mailto:rdcouverture.contact@gmail.com">rdcouverture.contact@gmail.com</a></div>
+<div>SIREN 814 487 716 · <a href="confidentialite.html">Confidentialité</a><span> · </span><a href="#" data-cookie-settings>Gérer les cookies</a></div>
+</div></footer>
+<nav class="sticky" aria-label="Contact rapide">
+<a class="btn btn-navy sq" href="tel:0658844782" aria-label="Appeler le 06 58 84 47 82"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+<a class="btn btn-wa sq" href="https://wa.me/33658844782?text=Bonjour%2C%20je%20vous%20envoie%20une%20photo%20pour%20un%20devis." aria-label="Envoyer une photo sur WhatsApp"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></a>
+<a class="btn btn-blue" href="#devis">Devis gratuit<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</nav>
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookies" hidden>
+<p>Nous utilisons un cookie de mesure Facebook (pixel Meta) pour savoir combien de demandes de devis viennent de nos publicités. Il n'est déposé que si vous l'acceptez.</p>
+<div class="cookie-actions"><button type="button" data-cookie-refuse>Refuser</button><button type="button" data-cookie-accept>Accepter</button></div>
+</div>
+<script src="js/conversion.js"></script>
 </body>
 </html>
